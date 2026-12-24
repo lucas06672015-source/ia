@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.json">
+  <title>Gerador de HTML a partir de Código Fonte</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .highlight { @apply text-indigo-600; }
+    pre { @apply bg-gray-100 p-4 rounded-md overflow-x-auto text-sm; }
+    code { @apply font-mono text-gray-800; }
+    #preview { @apply border border-gray-300 rounded-md p-4 bg-white shadow-sm; }
+  </style>
+
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+</head>
+<body class="flex flex-col min-h-screen bg-white text-gray-900 antialiased">
+
+  <!-- Header -->
+  <header class="bg-indigo-600 text-white py-6 shadow-md">
+    <h1 class="text-3xl font-semibold text-center">Gerador de HTML a partir de Código Fonte</h1>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 container mx-auto px-4 py-8 max-w-4xl">
+    <section class="mb-8">
+      <label for="sourceCode" class="block text-lg font-medium mb-2">Cole seu código‑fonte aqui:</label>
+      <textarea id="sourceCode"
+                class="w-full h-48 p-4 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+                placeholder="Ex.: &lt;div&gt;Hello World&lt;/div&gt;"></textarea>
+    </section>
+
+    <section class="flex flex-col sm:flex-row items-stretch gap-4 mb-8">
+      <button id="generateBtn"
+              class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-md shadow-md transition-colors">
+        Gerar HTML
+      </button>
+      <button id="copyBtn"
+              class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-3 rounded-md shadow-md transition-colors hidden">
+        Copiar Código
+      </button>
+    </section>
+
+    <!-- Resultado renderizado -->
+    <section id="outputSection" class="hidden">
+      <h2 class="text-2xl font-semibold mb-4">Resultado Renderizado</h2>
+      <div id="preview" class="mb-6"></div>
+
+      <h3 class="text-xl font-medium mb-2">Código Gerado</h3>
+      <pre id="output"><code></code></pre>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-100 py-4 text-center text-sm text-gray-600">
+    © <span id="year"></span> Gerador de HTML – <a href="https://github.com" class="highlight underline">Código Aberto</a>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Função stub para evitar erro de referência caso algum elemento ainda invoque generateImage
+    function generateImage() {
+      console.warn('generateImage foi chamada, mas não há implementação neste contexto.');
+      // Opcional: exibir um alerta amigável
+      // alert('A funcionalidade de geração de imagem não está disponível nesta página.');
+    }
+
+    // Atualiza o ano no rodapé
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const generateBtn = document.getElementById('generateBtn');
+    const copyBtn     = document.getElementById('copyBtn');
+    const outputSection = document.getElementById('outputSection');
+    const previewDiv   = document.getElementById('preview');
+    const outputCode   = document.querySelector('#output code');
+
+    // Função para limpar o preview antes de inserir novo HTML
+    function clearPreview() {
+      previewDiv.innerHTML = '';
+    }
+
+    generateBtn.addEventListener('click', () => {
+      const source = document.getElementById('sourceCode').value.trim();
+      if (!source) {
+        alert('Por favor, cole algum código‑fonte antes de gerar.');
+        return;
+      }
+
+      // Renderiza o HTML inserido
+      clearPreview();
+      previewDiv.innerHTML = source;
+
+      // Exibe o código gerado (não escapado, para quem quiser copiar)
+      outputCode.textContent = source;
+
+      // Exibe a seção de resultado e o botão de copiar
+      outputSection.classList.remove('hidden');
+      copyBtn.classList.remove('hidden');
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        const source = document.getElementById('sourceCode').value;
+        await navigator.clipboard.writeText(source);
+        copyBtn.textContent = 'Copiado!';
+        setTimeout(() => copyBtn.textContent = 'Copiar Código', 1500);
+      } catch (e) {
+        alert('Falha ao copiar. Tente novamente.');
+      }
+    });
+
+    // Registro do Service Worker (PWA) apenas em HTTPS
+    if (location.protocol === 'https:') {
+      try {
+        navigator.serviceWorker.register('sw.js')
+          .then(reg => console.log('Service Worker registrado', reg.scope))
+          .catch(err => console.error('Erro ao registrar Service Worker', err));
+      } catch (e) {
+        console.error('Service Worker não suportado', e);
+      }
+    }
+  </script>
+</body>
+</html>
