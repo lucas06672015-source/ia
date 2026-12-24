@@ -9,10 +9,10 @@
   <title>Gerador de HTML a partir de Código Fonte</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    .highlight { @apply text-indigo-600; }
-    pre { @apply bg-gray-100 p-4 rounded-md overflow-x-auto text-sm; }
-    code { @apply font-mono text-gray-800; }
-    #preview { @apply border border-gray-300 rounded-md p-4 bg-white shadow-sm; }
+    /* Tailwind já fornece a maioria das utilities; aqui usamos apenas ajustes simples */
+    pre { background:#f3f4f6; padding:1rem; border-radius:.5rem; overflow-x:auto; font-size:.875rem; }
+    code { font-family:ui-monospace,monospace; color:#1f2937; }
+    #preview { border:1px solid #d1d5db; border-radius:.5rem; padding:1rem; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.05); }
   </style>
 
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -36,11 +36,11 @@
 
     <section class="flex flex-col sm:flex-row items-stretch gap-4 mb-8">
       <button id="generateBtn"
-              class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-md shadow-md transition-colors">
+              class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-md shadow-md transition-colors w-full">
         Gerar HTML
       </button>
       <button id="copyBtn"
-              class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-3 rounded-md shadow-md transition-colors hidden">
+              class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-3 rounded-md shadow-md transition-colors hidden w-full">
         Copiar Código
       </button>
     </section>
@@ -57,28 +57,21 @@
 
   <!-- Footer -->
   <footer class="bg-gray-100 py-4 text-center text-sm text-gray-600">
-    © <span id="year"></span> Gerador de HTML – <a href="https://github.com" class="highlight underline">Código Aberto</a>
+    © <span id="year"></span> Gerador de HTML – <a href="https://github.com" class="text-indigo-600 underline">Código Aberto</a>
   </footer>
 
   <!-- Scripts -->
   <script>
-    // Função stub para evitar erro de referência caso algum elemento ainda invoque generateImage
-    function generateImage() {
-      console.warn('generateImage foi chamada, mas não há implementação neste contexto.');
-      // Opcional: exibir um alerta amigável
-      // alert('A funcionalidade de geração de imagem não está disponível nesta página.');
-    }
-
     // Atualiza o ano no rodapé
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    const generateBtn = document.getElementById('generateBtn');
-    const copyBtn     = document.getElementById('copyBtn');
+    const generateBtn   = document.getElementById('generateBtn');
+    const copyBtn       = document.getElementById('copyBtn');
     const outputSection = document.getElementById('outputSection');
-    const previewDiv   = document.getElementById('preview');
-    const outputCode   = document.querySelector('#output code');
+    const previewDiv    = document.getElementById('preview');
+    const outputCode    = document.querySelector('#output code');
 
-    // Função para limpar o preview antes de inserir novo HTML
+    // Limpa o preview antes de inserir novo HTML
     function clearPreview() {
       previewDiv.innerHTML = '';
     }
